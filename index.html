@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe4">
+<meta name="robots" content="noindex">
+<title>Family Connection: 90-day guide</title>
+<style>
+:root{
+  --paper:#f6efe4; --card:#fffaf2; --ink:#2b2420; --soft:#6b5f55; --line:#e4d8c5;
+  --amber:#c9792b; --amber-bg:#fbead2;
+  --sage:#4f7a5a; --sage-bg:#e3eedf;
+  --plum:#8a4a64; --plum-bg:#f3e2e8;
+  --sea:#2f6f7e; --sea-bg:#dcecef;
+  --clay:#8c7b6b; --clay-bg:#ece4d9;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;padding:0 0 64px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.2;margin:0}
+h2{font-size:24px;margin:44px 0 6px}
+h3{font-size:19px}
+p{margin:0 0 10px}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.sub{color:var(--soft);margin:0 0 18px;font-size:15px}
+
+/* hero */
+.hero{padding:36px 0 8px}
+.hero h1{font-size:34px;margin:6px 0 12px}
+.hero .goal{font-family:var(--serif);font-size:19px;font-style:italic;color:var(--soft);margin:0 0 16px}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.frame b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.quote{font-family:var(--serif);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--clay-bg);color:var(--ink)}
+
+/* status banner */
+.status{margin:18px 0 0;background:var(--ink);color:#fff;border-radius:16px;padding:16px}
+.status .big{font-family:var(--serif);font-size:22px;margin:2px 0 10px}
+.bar{height:10px;border-radius:99px;background:#4a403a;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#e8b25a);border-radius:99px}
+.bar-labels{display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin-top:6px}
+
+/* in and out */
+.io{display:grid;gap:8px}
+.io div{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:3px 7px;margin-top:2px;white-space:nowrap}
+.tag.in{background:var(--sage-bg);color:var(--sage)}
+.tag.out{background:var(--clay-bg);color:var(--clay)}
+.io strong{display:block;font-size:15px}
+.io span.because{font-size:14px;color:var(--soft)}
+
+/* split */
+.split{display:grid;gap:12px}
+@media(min-width:560px){.split{grid-template-columns:1fr 1fr}}
+.col{border-radius:16px;padding:14px}
+.col h3{font-size:17px;margin-bottom:10px}
+.col.keep{background:var(--sage-bg);border:1px solid #c5dcc0}
+.col.keep h3{color:var(--sage)}
+.col.park{background:var(--clay-bg);border:1px solid #d8ccbb}
+.col.park h3{color:var(--clay)}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.col li{background:rgba(255,255,255,.7);border-radius:10px;padding:9px 11px;font-size:15px}
+.col.park li{font-style:italic}
+.col .note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.good{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--sage);display:block;margin-top:2px;font-style:normal}
+
+/* timeline */
+.timeline{position:relative;margin-top:18px;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.phase{position:relative;margin-bottom:22px}
+.phase .dot{position:absolute;left:-31px;top:18px;width:17px;height:17px;border-radius:50%;background:var(--pc);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--pc)}
+.phase.now .dot{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 2px var(--pc),0 0 0 2px var(--pc)}70%{box-shadow:0 0 0 2px var(--pc),0 0 0 12px transparent}100%{box-shadow:0 0 0 2px var(--pc),0 0 0 2px transparent}}
+@media(prefers-reduced-motion:reduce){.phase.now .dot{animation:none}}
+.pcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--pc);border-radius:16px;padding:16px}
+.phase.now .pcard{box-shadow:0 6px 24px rgba(43,36,32,.13);border-color:var(--pc)}
+.phead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px}
+.pnum{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pc)}
+.dates{font-size:14px;color:var(--soft)}
+.pcard h3{margin:2px 0 12px;font-size:22px}
+.here{display:none;font-size:12px;font-weight:700;background:var(--pc);color:#fff;border-radius:999px;padding:3px 10px}
+.phase.now .here{display:inline-block}
+.block{border-radius:12px;padding:11px 13px;margin:10px 0;font-size:15px}
+.block b.l{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.rule{background:var(--pbg)}
+.rule b.l{color:var(--pc)}
+.why{background:#fff;border:1px dashed var(--line)}
+.why b.l{color:var(--soft)}
+.floor{background:var(--ink);color:#fff}
+.floor b.l{color:#e8b25a}
+.block ul{margin:4px 0 0;padding-left:18px}
+.block li{margin:3px 0}
+.scripts{margin:10px 0}
+.scripts .l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.script{display:flex;gap:10px;align-items:stretch;margin:0 0 8px}
+.script .txt{flex:1;min-width:0;background:var(--pbg);border-left:4px solid var(--pc);border-radius:10px;padding:9px 11px;font-size:15px;overflow-wrap:anywhere}
+.script .when{display:block;font-size:12px;color:var(--soft);margin-bottom:2px}
+.copy{flex:none;align-self:center;min-width:64px;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;font:600 13px var(--sans);cursor:pointer}
+.copy:active{transform:scale(.96)}
+.copy.done{background:var(--sage);color:#fff;border-color:var(--sage)}
+
+/* now marker for out of range dates */
+.marker{display:none;position:relative;margin:0 0 18px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px}
+.marker.show{display:block}
+.marker:before{content:"";position:absolute;left:-30px;top:14px;width:17px;height:17px;border-radius:50%;background:var(--ink);border:3px solid var(--paper)}
+
+/* brother lane */
+.lane{margin-top:22px;background:var(--sea-bg);border:1px solid #b9d6dc;border-radius:18px;padding:16px}
+.lane .span{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.lane .span i{flex:1}
+.lane .span i:nth-child(1){background:var(--amber)}
+.lane .span i:nth-child(2){background:var(--sage)}
+.lane .span i:nth-child(3){background:var(--plum)}
+.lane .spanlab{font-size:12px;color:var(--sea);font-weight:600;margin-bottom:12px}
+.steps{display:grid;gap:8px}
+.step{background:#fff;border-radius:12px;padding:11px 13px}
+.step b{display:block;color:var(--sea);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.lane{--pc:var(--sea);--pbg:var(--sea-bg)}
+.lane .script .txt{background:var(--sea-bg)}
+
+/* measuring */
+.tiers{display:grid;gap:10px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:44px 1fr;gap:12px}
+.tier .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--serif);font-size:20px;display:flex;align-items:center;justify-content:center}
+.tier h3{font-size:18px}
+.tier .when{font-size:13px;color:var(--soft);margin:2px 0 6px}
+.tier ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.nums{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.nums span{background:var(--amber-bg);border-radius:10px;padding:6px 10px;font-size:14px}
+.warn{font-size:14px;color:var(--soft);margin-top:8px}
+
+/* spiral */
+.flow{display:grid;gap:0;margin-top:14px}
+.fbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative}
+.fbox .k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plum)}
+.fbox .t{font-family:var(--serif);font-size:18px;margin-top:2px}
+.fbox .d{font-size:14px;color:var(--soft);margin-top:3px}
+.fbox:nth-child(1){border-left:6px solid var(--clay)}
+.fbox:nth-child(2){border-left:6px solid var(--amber)}
+.fbox:nth-child(3){border-left:6px solid var(--sea)}
+.fbox:nth-child(4){border-left:6px solid var(--sage)}
+.arrow{text-align:center;color:var(--soft);font-size:20px;line-height:26px}
+@media(min-width:720px){
+  .flow{grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;align-items:stretch}
+  .arrow{align-self:center;line-height:1}
+  .arrow.v{display:none}
+}
+@media(max-width:719px){.arrow.h{display:none}}
+.nodebt{margin-top:14px;background:var(--sage);color:#fff;border-radius:14px;padding:13px 16px;font-family:var(--serif);font-size:18px;text-align:center}
+.spiral-script{margin-top:12px;--pc:var(--plum);--pbg:var(--plum-bg)}
+
+/* reviews */
+.reviews{display:grid;gap:10px}
+@media(min-width:620px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.rev .day{font-family:var(--serif);font-size:30px;line-height:1}
+.rev .date{font-weight:600;margin:4px 0 6px;font-size:15px}
+.rev p{font-size:14px;color:var(--soft);margin:0}
+.rev .state{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;display:none}
+.rev.next{border:2px solid var(--amber)}
+.rev.next .state{display:block;background:var(--amber);color:#fff}
+.rev.past{opacity:.7}
+.rev.past .state{display:block;background:var(--clay-bg);color:var(--clay)}
+
+.foot{margin-top:40px;font-size:13px;color:var(--soft);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">90 days, about 1 hour a week</div>
+  <h1>Family Connection</h1>
+  <p class="goal">"How to grow as a person and become like him."</p>
+  <div class="frame">
+    <b>The frame</b>
+    Take your brother's skills, not the whole person. The skills are learnable, and he named them himself:
+    <span class="quote">"I call them. I talk to them. I understand their problems if they have. I try to help."</span>
+  </div>
+  <div class="chips">
+    <span class="chip">Mon 21 Dec 2026 to Sun 21 Mar 2027</span>
+    <span class="chip">One new habit at a time</span>
+    <span class="chip">Effort is what you measure</span>
+  </div>
+
+  <div class="status" id="status" aria-live="polite">
+    <div class="kicker" style="color:#e8b25a" id="st-kicker">Today</div>
+    <div class="big" id="st-big">Loading</div>
+    <div class="bar"><i id="st-bar"></i></div>
+    <div class="bar-labels"><span>21 Dec</span><span>Day 30</span><span>Day 60</span><span>21 Mar</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>What is in, what is out</h2>
+  <p class="sub">Your brother's points, sorted by what a person can actually change.</p>
+  <div class="io">
+    <div><span class="tag in">In</span><p style="margin:0"><strong>Ask back, do not only talk about yourself</strong><span class="because">Weeks 1 to 2. No extra time, works with anyone nearby.</span></p></div>
+    <div><span class="tag in">In</span><p style="margin:0"><strong>Stay in touch, not only in the same room</strong><span class="because">Weeks 3 to 6. Remote family needs calls.</span></p></div>
+    <div><span class="tag in">In</span><p style="margin:0"><strong>Small acts for family</strong><span class="because">Weeks 7 to 13. Time and attention, not money.</span></p></div>
+    <div><span class="tag in">In</span><p style="margin:0"><strong>How you carry yourself around older men</strong><span class="because">Through your brother. Too vague to fix yet, so get one real example first.</span></p></div>
+    <div><span class="tag in">In</span><p style="margin:0"><strong>More time with your brother</strong><span class="because">Monthly, and your own initiative.</span></p></div>
+    <div><span class="tag out">Out</span><p style="margin:0"><strong>Give money to family, secretly if needed</strong><span class="because">Savings come first. Revisit only if he raises it.</span></p></div>
+    <div><span class="tag out">Out</span><p style="margin:0"><strong>"Money is nothing", "no one dares talk to me"</strong><span class="because">Values, not skills.</span></p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What the night said, split</h2>
+  <p class="sub">Left is behaviour and fixable. Right is a verdict and gets parked.</p>
+  <div class="split">
+    <div class="col keep">
+      <h3>Something I did (keep)</h3>
+      <ul>
+        <li>Asked "how's it going", I list job, company, trips abroad, and do not ask back</li>
+        <li>When someone keeps reaching out, I drift and the thread dies</li>
+        <li>I only talk to family when we are in the same room (my words)</li>
+        <li>Around elder cousins and older relatives I act like a child (my words)</li>
+        <li>Paying for chai was noticed and liked <span class="good">Keep doing this</span></li>
+      </ul>
+      <p class="note">These are the work.</p>
+    </div>
+    <div class="col park">
+      <h3>What I am (park)</h3>
+      <ul>
+        <li>"You don't care about anyone except you"</li>
+        <li>"Selfish aura"</li>
+        <li>"Not that mature and that, you know, masculine"</li>
+        <li>"We don't need anyone" attitude</li>
+      </ul>
+      <p class="note">Said by your brother. A verdict is not a task. See the spiral rule below.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The plan</h2>
+  <p class="sub">Three phases, one habit each. The lane below the timeline runs the whole 90 days.</p>
+
+  <div class="timeline" id="timeline">
+    <div class="marker" id="mk-before"></div>
+
+    <article class="phase" data-start="2026-12-21" data-end="2027-01-03" style="--pc:var(--amber);--pbg:var(--amber-bg)">
+      <span class="dot"></span>
+      <div class="pcard">
+        <div class="phead"><span class="pnum">Phase 1 · Weeks 1 to 2</span><span class="here">You are here</span></div>
+        <div class="dates">21 Dec to 3 Jan</div>
+        <h3>Ask back</h3>
+        <div class="block rule"><b class="l">The rule</b>Every conversation, anyone (work calls, the building, shops, family): answer in one line, ask one question about them, then one follow-up on what they said.</div>
+        <div class="block why"><b class="l">Why it works</b>Asking is the lowest-risk way to talk more. A question almost never lands wrong, which is the exact fear a past piece of feedback left: if I talk less with people, I am less likely to say something. It also answers the flaunting read head-on, because people judge whether you asked, not what you said.</div>
+        <div class="scripts">
+          <div class="l">Ready answers for the uncomfortable questions</div>
+          <div class="script"><div class="txt"><span class="when">"How's work?"</span>Going well, doing design work. How's your [work, shop, kid's exams]?</div><button class="copy" type="button">Copy</button></div>
+          <div class="script"><div class="txt"><span class="when">"What's the pay?"</span>It's decent, I'm happy for now. Aapka kaisa chal raha hai?</div><button class="copy" type="button">Copy</button></div>
+          <div class="script"><div class="txt"><span class="when">"Where are you these days?"</span>Same city, settled in now. You're still in [place]?</div><button class="copy" type="button">Copy</button></div>
+          <p style="font-size:14px;color:var(--soft);margin:4px 0 0">Company names, cities, trips abroad: only if they ask a second time. Say it in whatever language you use with that person.</p>
+        </div>
+        <div class="block floor"><b class="l">Floor (bad day)</b>One ask-back in one conversation.</div>
+      </div>
+    </article>
+
+    <article class="phase" data-start="2027-01-04" data-end="2027-01-31" style="--pc:var(--sage);--pbg:var(--sage-bg)">
+      <span class="dot"></span>
+      <div class="pcard">
+        <div class="phead"><span class="pnum">Phase 2 · Weeks 3 to 6</span><span class="here">You are here</span></div>
+        <div class="dates">4 Jan to 31 Jan</div>
+        <h3>Call</h3>
+        <div class="block rule"><b class="l">The rule</b>2 calls a week, 10 minutes each, Wednesday and Sunday at 7:45 PM, after dinner. Next person on your roster each time.
+          <ul>
+            <li>Three questions about them.</li>
+            <li>Remember one detail (an exam, a health thing, a trip) and write it on the roster.</li>
+            <li>Reply rule: any family message gets a reply inside 24 hours that ends in a question.</li>
+          </ul>
+        </div>
+        <div class="block why"><b class="l">Why it works</b>Opening the next call with the detail you wrote down is the "I understand their problems" part. The reply rule fixes the drifting thread.</div>
+        <div class="scripts">
+          <div class="l">Scripts</div>
+          <div class="script"><div class="txt"><span class="when">Opening</span>Just calling, how are you.</div><button class="copy" type="button">Copy</button></div>
+          <div class="script"><div class="txt"><span class="when">Next call, with the detail</span>How did [the exam, the check-up, the trip] go?</div><button class="copy" type="button">Copy</button></div>
+        </div>
+        <div class="block floor"><b class="l">Floor (bad day)</b>One call a week.</div>
+      </div>
+    </article>
+
+    <article class="phase" data-start="2027-02-01" data-end="2027-03-21" style="--pc:var(--plum);--pbg:var(--plum-bg)">
+      <span class="dot"></span>
+      <div class="pcard">
+        <div class="phead"><span class="pnum">Phase 3 · Weeks 7 to 13</span><span class="here">You are here</span></div>
+        <div class="dates">1 Feb to 21 Mar</div>
+        <h3>Small acts</h3>
+        <div class="block rule"><b class="l">The rule</b>One a week, costing time, not money. Pick from:
+          <ul>
+            <li>A birthday or anniversary: call, do not forward a message.</li>
+            <li>Help with something they mentioned on a call: a form, a phone problem, a younger cousin's CV or job question. Your own skills are the gift.</li>
+            <li>Ask an elder for advice on something real in your life.</li>
+            <li>Send an old photo or memory of them.</li>
+          </ul>
+        </div>
+        <div class="block why"><b class="l">Why it works</b>Time and attention are the currency you have plenty of. Food, sweets or a small gift only from your existing fun-money budget, never a new line. <b>No cash to anyone</b> in this plan.</div>
+        <div class="scripts">
+          <div class="l">Sample wording</div>
+          <div class="script"><div class="txt"><span class="when">Old photo</span>Found this old photo and thought of you.</div><button class="copy" type="button">Copy</button></div>
+          <div class="script"><div class="txt"><span class="when">Asking an elder</span>Can I ask your advice on something real?</div><button class="copy" type="button">Copy</button></div>
+        </div>
+        <div class="block floor"><b class="l">Floor (bad day)</b>The smallest act on the list, once that week.</div>
+      </div>
+    </article>
+
+    <div class="marker" id="mk-after"></div>
+  </div>
+
+  <div class="lane">
+    <div class="kicker" style="color:var(--sea)">Parallel lane</div>
+    <h3>Your brother, all 90 days</h3>
+    <div class="span"><i></i><i></i><i></i></div>
+    <div class="spanlab">Runs alongside all 3 phases</div>
+    <div class="steps">
+      <div class="step"><b>This week</b>A short note saying you heard him and are acting on it. No promises in it.</div>
+      <div class="step"><b>Once a month, your initiative</b>Meet near him, or call if he is away. This is your own ask from the night, acted on instead of waited for.</div>
+      <div class="step"><b>First meet, by Sat 2 Jan</b>Ask for one real example of the "child around elders" point. That turns the vaguest point into one you can fix.
+        <div class="script" style="margin-top:8px"><div class="txt"><span class="when">Ask him</span>What's one thing I did around an elder cousin that looked childish?</div><button class="copy" type="button">Copy</button></div>
+      </div>
+      <div class="step"><b>Day 90</b>Ask him straight.
+        <div class="script" style="margin-top:8px"><div class="txt"><span class="when">Ask him</span>Have you noticed anything different? What's still there?</div><button class="copy" type="button">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Measuring</h2>
+  <p class="sub">Calls alone are noisy, since people call for lots of reasons. Measure effort, then ask.</p>
+  <div class="tiers">
+    <div class="tier"><div class="n">1</div><div>
+      <h3>Weekly effort</h3><div class="when">Sunday, 8:30 PM</div>
+      <p style="margin:0;font-size:15px">3 numbers. These are the only numbers to judge yourself on.</p>
+      <div class="nums"><span>Ask-back days, out of 7</span><span>Calls done, out of 2</span><span>Replies inside 24 hours</span></div>
+    </div></div>
+    <div class="tier"><div class="n">2</div><div>
+      <h3>Monthly signals</h3><div class="when">Count only</div>
+      <ul>
+        <li>Someone reaches out with no task attached ("just checking in", not "bring X").</li>
+        <li>Someone tells you something personal or asks your opinion.</li>
+        <li>You are included in a plan.</li>
+      </ul>
+      <p class="warn">One signal means nothing. The count across 3 months is the trend.</p>
+    </div></div>
+    <div class="tier"><div class="n">3</div><div>
+      <h3>Day-90 verdict</h3><div class="when">Sun 21 Mar</div>
+      <p style="margin:0;font-size:15px">Your brother's read, asked directly. He gave the feedback, so he is the one to re-rate it. Plus yours: does a family call still feel like a chore?</p>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Spiral rule</h2>
+  <p class="sub">Feedback heard sober tends to spiral. This is the circuit breaker.</p>
+  <div class="flow">
+    <div class="fbox"><div class="k">1</div><div class="t">Feedback lands</div><div class="d">Write the sentence down.</div></div>
+    <div class="arrow h">&rarr;</div><div class="arrow v">&darr;</div>
+    <div class="fbox"><div class="k">2</div><div class="t">Something I did, or what I am?</div><div class="d">Sort it. A "what I am" is a verdict, so it gets parked.</div></div>
+    <div class="arrow h">&rarr;</div><div class="arrow v">&darr;</div>
+    <div class="fbox"><div class="k">3</div><div class="t">Ask for one example</div><div class="d">Turn the answer into one behaviour.</div></div>
+    <div class="arrow h">&rarr;</div><div class="arrow v">&darr;</div>
+    <div class="fbox"><div class="k">4</div><div class="t">One action within 24 hours</div><div class="d">More thinking counts as zero.</div></div>
+  </div>
+  <div class="script spiral-script"><div class="txt"><span class="when">Step 3, to the person</span>What's one time I did that?</div><button class="copy" type="button">Copy</button></div>
+  <div class="nodebt">A missed week carries no debt. No catch-up calls. The next scheduled one is the restart.</div>
+</section>
+
+<section>
+  <h2>Reviews</h2>
+  <p class="sub">Three checkpoints. Each one decides what happens next.</p>
+  <div class="reviews">
+    <div class="rev" data-date="2027-01-20"><span class="state"></span>
+      <div class="day">Day 30</div><div class="date">Wed 20 Jan</div>
+      <p>Did ask-back stick? Start calls on schedule, or give ask-back another 2 weeks.</p></div>
+    <div class="rev" data-date="2027-02-19"><span class="state"></span>
+      <div class="day">Day 60</div><div class="date">Fri 19 Feb</div>
+      <p>Signals so far, and gaps in the roster.</p></div>
+    <div class="rev" data-date="2027-03-21"><span class="state"></span>
+      <div class="day">Day 90</div><div class="date">Sun 21 Mar</div>
+      <p>Your brother's read, then decide what continues.</p></div>
+  </div>
+</section>
+
+<p class="foot">A reference page, not a tracker. Keep the counts somewhere else.</p>
+</div>
+
+<script>
+(function(){
+  var MS = 86400000;
+  function d(s){var p=s.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+  var now = new Date();
+  var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var START = d("2026-12-21"), END = d("2027-03-21");
+  var diff = Math.round((today - START) / MS);
+  var total = Math.round((END - START) / MS);
+
+  var kick = document.getElementById("st-kicker");
+  var big = document.getElementById("st-big");
+  var bar = document.getElementById("st-bar");
+  var before = document.getElementById("mk-before");
+  var after = document.getElementById("mk-after");
+  var phases = [].slice.call(document.querySelectorAll(".phase"));
+
+  function plural(n,w){return n + " " + w + (n===1?"":"s");}
+
+  if (today < START) {
+    var n = Math.round((START - today) / MS);
+    kick.textContent = "Not started";
+    big.textContent = "Starts in " + plural(n,"day") + ", Mon 21 Dec";
+    bar.style.width = "0%";
+    before.textContent = "You are here: " + plural(n,"day") + " before day 1";
+    before.classList.add("show");
+  } else if (today > END) {
+    var m = Math.round((today - END) / MS);
+    kick.textContent = "Finished";
+    big.textContent = "The 90 days ended " + plural(m,"day") + " ago";
+    bar.style.width = "100%";
+    after.textContent = "You are here: " + plural(m,"day") + " past day 90. Decide what continues.";
+    after.classList.add("show");
+  } else {
+    var pct = Math.min(100, Math.max(0, diff / total * 100));
+    bar.style.width = pct.toFixed(1) + "%";
+    kick.textContent = "You are here";
+    var wk = Math.floor(diff / 7) + 1;
+    big.textContent = (diff === 0 ? "Day 1, start today" : "Day " + diff + " of 90") + " · Week " + Math.min(wk,13);
+    phases.forEach(function(p){
+      if (today >= d(p.dataset.start) && today <= d(p.dataset.end)) {
+        p.classList.add("now");
+      }
+    });
+    var cur = document.querySelector(".phase.now");
+    if (cur) {
+      var name = cur.querySelector("h3").textContent;
+      big.textContent += " · " + name;
+    }
+  }
+
+  [].slice.call(document.querySelectorAll(".rev")).forEach(function(r){
+    var rd = d(r.dataset.date);
+    var st = r.querySelector(".state");
+    if (today > rd) { r.classList.add("past"); st.textContent = "Done"; }
+  });
+  var upcoming = [].slice.call(document.querySelectorAll(".rev")).filter(function(r){return d(r.dataset.date) >= today;});
+  if (upcoming.length) { upcoming[0].classList.add("next"); upcoming[0].querySelector(".state").textContent = "Next"; }
+
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text); }
+    return new Promise(function(res, rej){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? res() : rej(); } catch(e){ rej(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  [].slice.call(document.querySelectorAll(".copy")).forEach(function(b){
+    b.addEventListener("click", function(){
+      var txt = b.parentNode.querySelector(".txt");
+      var clone = txt.cloneNode(true);
+      var w = clone.querySelector(".when"); if (w) w.remove();
+      var text = clone.textContent.trim();
+      copyText(text).then(function(){
+        b.textContent = "Copied"; b.classList.add("done");
+        setTimeout(function(){ b.textContent = "Copy"; b.classList.remove("done"); }, 1400);
+      }, function(){ b.textContent = "Press and hold text"; setTimeout(function(){ b.textContent = "Copy"; }, 1600); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
